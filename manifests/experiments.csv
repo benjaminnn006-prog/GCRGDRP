@@ -1,0 +1,25 @@
+id,group,model,folder,entrypoint,default_args,gpu,depends_on,summary_pattern,publication_required,notes
+preprocess_coexpression,preprocessing,Gene co-expression preprocessing,preprocessing/01_gene_coexpression,Build_GeneCoExp_Data.py,,0,,GeneCoExp_dict.pkl,no,The packaged GeneCoExp_dict.pkl can be reused unless preprocessing is intentionally repeated.
+preprocess_dae,preprocessing,Denoising autoencoder pretraining,preprocessing/02_expression_pretraining,PreTrain.py,,1,,PreTrain.pkl,no,The packaged PreTrain.pkl can be reused unless expression pretraining is intentionally repeated.
+main_baseline,main,GeneCoExp baseline,experiments/01_main/01_gene_coexpression_baseline,Train_GeneCoExp_5Fold.py,,1,,5Fold_Summary.csv,yes,Must finish before GCMG-DRP and all warm-started experiments.
+main_gcmg,main,GCMG-DRP,experiments/01_main/02_gcmg_drp,Train_RegGAN_5Fold_Optimized.py,,1,main_baseline,5Fold_RegGAN_Optimized_Summary.csv,yes,Main blended predictor trained from the corrected five-fold baseline.
+baseline_rf,baseline,Random Forest,experiments/02_baselines/01_random_forest,Train_RF_5Fold.py,,0,,RF_Summary.csv,yes,CPU baseline.
+baseline_tcnns,baseline,tCNNS,experiments/02_baselines/02_tcnns,Train_tCNNS_5Fold.py,,1,,tCNNS_Summary.csv,yes,Sequence-style neural baseline.
+baseline_moli,baseline,MOLI,experiments/02_baselines/03_moli,Train_MOLI_5Fold.py,,1,,MOLI_Summary.csv,yes,Multi-omics baseline.
+baseline_gat,baseline,GAT,experiments/02_baselines/04_gat,Train_GAT_5Fold.py,,1,,GAT_Summary.csv,yes,Graph attention baseline.
+baseline_deepcdr,baseline,DeepCDR,experiments/02_baselines/05_deepcdr,Train_DeepCDR_5Fold.py,,1,,DeepCDR_Summary.csv,yes,Molecular graph baseline.
+baseline_graphdrp,baseline,GraphDRP,experiments/02_baselines/06_graphdrp,Train_GraphDRP_5Fold.py,,1,,GraphDRP_Summary.csv,yes,Molecular graph baseline.
+ablation_no_gene,ablation,NoGene,experiments/03_ablations/01_no_gene,Train_NoGene_5Fold.py,,1,main_baseline,NoGene_Summary.csv,yes,Removes informative cellular representations.
+ablation_no_coexpression,ablation,NoCoExp,experiments/03_ablations/02_no_coexpression,Train_NoCoExp_5Fold.py,,1,main_baseline,NoCoExp_Summary.csv,yes,Removes the co-expression branch.
+ablation_no_adversarial,ablation,NoGAN,experiments/03_ablations/03_no_adversarial,Train_NoGAN_5Fold.py,,1,main_baseline,NoGAN_Summary.csv,yes,Removes adversarial regularization.
+ablation_no_residual,ablation,NoRes,experiments/03_ablations/04_no_residual_gcn,Train_NoRes_5Fold.py,,1,main_baseline,NoRes_Summary.csv,yes,Replaces residual graph refinement.
+fusion_concat,fusion,Concatenation,experiments/04_fusion/01_concatenation,Train_5Fold_Concat_Dynamic.py,,1,main_baseline,5Fold_Concat_Summary.csv,yes,Static concatenation fusion.
+fusion_add,fusion,Addition,experiments/04_fusion/02_addition,Train_5Fold_Add_Dynamic.py,,1,main_baseline,5Fold_Add_Summary.csv,yes,Element-wise addition fusion.
+fusion_gated,fusion,Gated fusion,experiments/04_fusion/03_gated,Train_5Fold_Gated_Dynamic.py,,1,main_baseline,5Fold_Gated_Summary.csv,yes,Gated fusion.
+fusion_expr_query,fusion,Expression query,experiments/04_fusion/04_single_query,Train_5Fold_SingleQuery_Dynamic.py,--mode expr,1,main_baseline,5Fold_ExprOnly_Summary.csv,yes,Expression-only attention query.
+fusion_coexp_query,fusion,Co-expression query,experiments/04_fusion/04_single_query,Train_5Fold_SingleQuery_Dynamic.py,--mode coexp,1,main_baseline,5Fold_CoExpOnly_Summary.csv,yes,Co-expression-only attention query.
+robustness_perturbation,robustness,Expression perturbation,experiments/05_robustness/01_expression_perturbation,Test_Perturbation.py,,1,main_baseline|main_gcmg,Robustness_Results_Final.csv,yes,Test-time expression noise and molecular-edge perturbation.
+robustness_data_efficiency,robustness,Data efficiency,experiments/05_robustness/02_data_efficiency,Run_DataEfficiency_5Fold.py,,1,,DataEfficiency_5Fold_Summary.csv,yes,Retrains the complete two-stage workflow at five training ratios.
+robustness_sparsity,robustness,Legacy sparsity analysis,experiments/05_robustness/03_sparsity,Train_Sparsity.py,,1,,Robustness_Results_New.csv,no,Exploratory legacy script; not included in the required publication rerun.
+robustness_sensitivity,robustness,Adversarial-weight sensitivity,experiments/05_robustness/04_hyperparameter_sensitivity,Train_Sensitivity.py,,1,main_baseline,Sensitivity_Results.csv,yes,Sensitivity analysis for lambda_adv.
+external_ccle,external,CCLE external validation,experiments/06_external_validation/01_ccle,Run_CCLE_Validation_Aligned_5Fold.py,,1,main_baseline|main_gcmg,CCLE_Aligned_5Fold_Summary.csv,yes,Uses the corrected GDSC-trained checkpoints without CCLE fitting.

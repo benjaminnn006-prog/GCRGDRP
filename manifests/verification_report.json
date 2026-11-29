@@ -1,0 +1,46 @@
+{
+  "project_root": "D:\\PyCharmProject\\test1\\Code\\Task1_Server",
+  "compile_ok": true,
+  "missing_data": [],
+  "missing_entrypoints_or_scaffolds": [],
+  "forbidden_path_findings": [],
+  "split_manifest": [
+    {
+      "fold": 0,
+      "train_pairs": 114548,
+      "validation_pairs": 28656,
+      "test_pairs": 15910,
+      "full_pairs": 159114
+    },
+    {
+      "fold": 1,
+      "train_pairs": 114559,
+      "validation_pairs": 28645,
+      "test_pairs": 15910,
+      "full_pairs": 159114
+    },
+    {
+      "fold": 2,
+      "train_pairs": 114572,
+      "validation_pairs": 28632,
+      "test_pairs": 15910,
+      "full_pairs": 159114
+    },
+    {
+      "fold": 3,
+      "train_pairs": 114562,
+      "validation_pairs": 28642,
+      "test_pairs": 15910,
+      "full_pairs": 159114
+    },
+    {
+      "fold": 4,
+      "train_pairs": 114575,
+      "validation_pairs": 28629,
+      "test_pairs": 15910,
+      "full_pairs": 159114
+    }
+  ],
+  "file_manifest": "D:\\PyCharmProject\\test1\\Code\\Task1_Server\\manifests\\file_manifest.csv",
+  "hashes_included": false
+}

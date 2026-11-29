@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.pth
+*.pt
+*.tar.gz
+.DS_Store
+data/ccle/*.csv
+data/gdsc/RMA_dict.pkl
+data/gdsc/GeneCoExp_dict.pkl
+data/gdsc/MolGNet_dict.pkl
+artifacts/expression_encoder/*.pkl

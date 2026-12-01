@@ -8,7 +8,7 @@ PROJECT_ROOT = next(
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from shared.project_paths import GDSC_DATA_DIR, experiment_results_dir
+from shared.project_paths import GDSC_DATA_DIR, PRETRAIN_PATH, experiment_results_dir
 
 import torch.optim as optim
 from torch.utils.data import DataLoader
@@ -77,3 +77,5 @@ for epoch in range(EPOCHS):
     # saving
     if epoch % 1000 == 999:
         joblib.dump((encoder, decoder), save_path_model)
+        PRETRAIN_PATH.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump((encoder, decoder), str(PRETRAIN_PATH))
